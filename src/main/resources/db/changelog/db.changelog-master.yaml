@@ -59,3 +59,5 @@ databaseChangeLog:
       file: db/changelog/0028_demo_speakers_reminders.yaml
   - include:
       file: db/changelog/0025_audio_analyses.yaml
+  - include:
+      file: db/changelog/0029_demo_kontur_analysts_meetup.yaml

@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0029-demo-kontur-analysts-meetup
+      author: demo
+      context: demo
+      comment: https://event.kontur.ru/hr-brand-mitap-sistemnykh-analitikov-812
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO events (id, owner_id, name, event_date, city, format, topic, audience, description, state)
+              SELECT '63455ebb-2876-4361-9ee4-ead20ec6fd35'::uuid, u.id,
+                     'Митап системных аналитиков', DATE '2026-12-08', 'Пермь', 'OFFLINE',
+                     'Системная аналитика и ИИ', 'Системные аналитики',
+                     'Очный митап Контура о том, как ИИ меняет задачи системного аналитика и какие навыки становятся важнее. Сбор участников в 19:00 по времени Перми. В программе — опыт Контура, круглые столы и обмен практиками.',
+                     'published'
+              FROM users u
+              WHERE u.username = 'demo.devrel'
+              ON CONFLICT (id) DO NOTHING;
