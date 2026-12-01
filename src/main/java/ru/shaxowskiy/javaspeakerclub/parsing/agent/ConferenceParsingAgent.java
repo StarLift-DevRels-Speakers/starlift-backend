@@ -1,5 +1,6 @@
 package ru.shaxowskiy.javaspeakerclub.parsing.agent;
 
+import org.springframework.beans.factory.annotation.Value;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -32,7 +33,14 @@ public class ConferenceParsingAgent {
     private final ParsingUrlFilter parsingUrlFilter;
     private final ParsedSpeakerRowValidator speakerRowValidator;
 
+    @Value("${app.integrations.mock:false}")
+    private boolean mockIntegrations;
+
     public AgentRunResult run(LocalDate targetDate, String userHint) {
+        if (mockIntegrations) {
+            var row = new ParsedSpeakerRow("Демо-конференция по разработке", "Алексей Примеров", "Демо-команда");
+            return new AgentRunResult(List.of(new ExtractedCandidate(row, "https://conference.example", "Москва")), List.of(), List.of(), 0, 0);
+        }
         List<String> errors = new ArrayList<>();
         List<String> scannedUrls = new ArrayList<>();
         Map<String, ExtractedCandidate> uniqueSpeakers = new LinkedHashMap<>();

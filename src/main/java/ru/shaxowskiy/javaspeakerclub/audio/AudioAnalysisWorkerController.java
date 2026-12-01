@@ -1,6 +1,7 @@
 package ru.shaxowskiy.javaspeakerclub.audio;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,6 +14,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/internal/audio-analyses")
+@ConditionalOnProperty(prefix = "app.audio", name = "enabled", matchIfMissing = true)
 public class AudioAnalysisWorkerController {
 
     private final AudioAnalysisRepository jobs;

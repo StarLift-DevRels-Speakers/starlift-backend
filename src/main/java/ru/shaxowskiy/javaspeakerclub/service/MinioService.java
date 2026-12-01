@@ -11,6 +11,7 @@ import ru.shaxowskiy.javaspeakerclub.exception.StorageException;
 import ru.shaxowskiy.javaspeakerclub.exception.UnsupportedMediaTypeException;
 
 import java.io.InputStream;
+import java.net.URI;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -96,7 +97,13 @@ public class MinioService {
      * The signature covers the host, so the URL must be used as is.
      */
     public String getPresignedUrl(String objectKey) {
-        return presign(presignMinioClient, objectKey);
+        String signed = presign(presignMinioClient, objectKey);
+        if (s3Properties.isRelativePublicUrls()) {
+            // The same-origin proxy supplies the internal S3 Host used in the signature.
+            URI uri = URI.create(signed);
+            return uri.getRawPath() + "?" + uri.getRawQuery();
+        }
+        return signed;
     }
 
     /** Worker containers access MinIO directly, without using the browser's public URL. */

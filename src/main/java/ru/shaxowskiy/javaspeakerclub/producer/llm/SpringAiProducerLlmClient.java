@@ -2,6 +2,7 @@ package ru.shaxowskiy.javaspeakerclub.producer.llm;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.ChatOptions;
@@ -18,6 +19,7 @@ import java.util.function.Supplier;
 
 @Slf4j
 @Component
+@ConditionalOnProperty(name = "app.integrations.mock", havingValue = "false", matchIfMissing = true)
 public class SpringAiProducerLlmClient implements ProducerLlmClient {
 
     private final ChatClient chatClient;

@@ -8,6 +8,11 @@
 Настройки, ручной запуск и проверка описаны в
 [инструкции аудиоанализа](tools/audio-analysis/README.md#сервер-linux-production-compose).
 
+## Внутренний стенд в одном контейнере
+
+Фронтенд, Spring API, PostgreSQL, Redis и MinIO собираются в один образ
+с одним HTTP-портом. [Сборка, запуск и настройки](deploy/standalone/README.md).
+
 ## Локальный запуск на Mac
 
 Бэкенд, фронтенд, Postgres, MinIO, Redis и аудиоворкер запускаются одной командой:

@@ -1,6 +1,7 @@
 package ru.shaxowskiy.javaspeakerclub.audio;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -14,6 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/audio-analyses")
+@ConditionalOnProperty(prefix = "app.audio", name = "enabled", matchIfMissing = true)
 @RequiredArgsConstructor
 public class AudioAnalysisController {
 

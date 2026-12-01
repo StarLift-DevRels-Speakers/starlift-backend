@@ -1,0 +1,10 @@
+**
+!pom.xml
+!src/
+!src/**
+!deploy/
+!deploy/standalone/
+!deploy/standalone/start.sh
+!deploy/standalone/ready.sh
+!deploy/standalone/nginx.conf.template
+!deploy/standalone/postgresql.asc

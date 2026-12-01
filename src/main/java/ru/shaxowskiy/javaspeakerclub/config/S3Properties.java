@@ -11,6 +11,7 @@ public class S3Properties {
 
     private String endpoint;
     private String publicEndpoint;
+    private boolean relativePublicUrls;
     private String region;
     private String accessKey;
     private String secretKey;

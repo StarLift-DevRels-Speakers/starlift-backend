@@ -32,7 +32,7 @@ public class MinioConfig {
      */
     @Bean
     public MinioClient presignMinioClient() {
-        String publicEndpoint = s3Properties.getPublicEndpoint();
+        String publicEndpoint = s3Properties.isRelativePublicUrls() ? null : s3Properties.getPublicEndpoint();
         return MinioClient.builder()
                 .endpoint(publicEndpoint == null || publicEndpoint.isBlank()
                         ? s3Properties.getEndpoint()

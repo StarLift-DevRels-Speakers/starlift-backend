@@ -1,5 +1,6 @@
 package ru.shaxowskiy.javaspeakerclub.signals.client;
 
+import org.springframework.beans.factory.annotation.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
@@ -33,7 +34,13 @@ public class WeakSignalsClient {
         this.properties = properties;
     }
 
+    @Value("${app.integrations.mock:false}")
+    private boolean mockIntegrations;
+
     public TalentScoreResponse score(TalentRequest request) {
+        if (mockIntegrations) {
+            return new TalentScoreResponse(request.id(), 4, "Демо: опыт выступлений и профильные темы", "medium");
+        }
         try {
             TalentScoreResponse response = webClient.post()
                     .uri(SCORE_PATH)
