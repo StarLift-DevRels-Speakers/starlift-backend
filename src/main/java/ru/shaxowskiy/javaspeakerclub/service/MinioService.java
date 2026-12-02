@@ -101,7 +101,7 @@ public class MinioService {
         if (s3Properties.isRelativePublicUrls()) {
             // The same-origin proxy supplies the internal S3 Host used in the signature.
             URI uri = URI.create(signed);
-            return uri.getRawPath() + "?" + uri.getRawQuery();
+            return s3Properties.getPublicUrlPrefix() + uri.getRawPath() + "?" + uri.getRawQuery();
         }
         return signed;
     }

@@ -9,6 +9,8 @@ readonly cache_data="$state/redis"
 readonly mc_config="$state/mc"
 readonly postgres_endpoint=127.0.0.1
 readonly minio_endpoint=http://127.0.0.1:9000
+read -r base_path < /etc/starlift/base-path
+readonly path_prefix="${base_path%/}"
 declare -a processes=()
 postgres_init=
 
@@ -91,6 +93,7 @@ export SPRING_DATASOURCE_URL="jdbc:postgresql://$postgres_endpoint:5432/javaspea
 export SPRING_DATASOURCE_USERNAME=starlift SPRING_DATASOURCE_PASSWORD="$postgres_password"
 export REDIS_HOST=127.0.0.1 REDIS_PORT=6379
 export S3_ENDPOINT="$minio_endpoint" S3_BUCKET=lectures-media S3_RELATIVE_PUBLIC_URLS=true
+export S3_PUBLIC_URL_PREFIX="$path_prefix"
 export S3_ACCESS_KEY="$MINIO_ROOT_USER" S3_SECRET_KEY="$MINIO_ROOT_PASSWORD"
 JWT_SECRET=${JWT_SECRET:-$(local_secret jwt-secret)}
 export JWT_SECRET APP_LIQUIBASE_CONTEXTS=${APP_LIQUIBASE_CONTEXTS-demo}
@@ -103,7 +106,9 @@ if [[ $APP_INTEGRATIONS_MOCK == false && -z ${GIGACHAT_TOKEN:-} ]]; then
     echo "GIGACHAT_TOKEN is unset. Live AI calls require a configured provider." >&2
 fi
 
-envsubst '${STARLIFT_PORT}' < /etc/starlift/nginx.conf.template > "$state/nginx.conf"
+# The root build has no public prefix to strip.
+export STARLIFT_PREFIX_PATTERN="${path_prefix:-(?!)}"
+envsubst '${STARLIFT_PORT} ${STARLIFT_PREFIX_PATTERN}' < /etc/starlift/nginx.conf.template > "$state/nginx.conf"
 start java -XX:MaxRAMPercentage=45 -jar /opt/starlift/app.jar
 start nginx -c "$state/nginx.conf" -g 'daemon off;'
 

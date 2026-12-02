@@ -14,7 +14,10 @@ COPY --from=frontend /src ./src
 COPY --from=frontend /public ./public
 COPY --from=frontend /index.html /tsconfig*.json /vite.config.ts ./
 ENV VITE_API_BASE_URL="" VITE_AUDIO_ANALYSIS_ENABLED=false
-RUN yarn build
+ARG STARLIFT_BASE_PATH=/starlift/
+RUN printf '%s\n' "$STARLIFT_BASE_PATH" | grep -Eq '^/([A-Za-z0-9_-]+/)*$' \
+    && yarn build --base "$STARLIFT_BASE_PATH" \
+    && printf '%s\n' "$STARLIFT_BASE_PATH" > /build/base-path
 
 FROM eclipse-temurin:21-jre-noble AS jre
 FROM pgsty/silo:RELEASE.2026-11-12T00-00-00Z AS object-storage
@@ -44,6 +47,7 @@ COPY --from=object-storage /usr/bin/mcli /usr/local/bin/mc
 COPY --from=object-storage /usr/bin/silo /usr/local/bin/silo
 COPY --from=backend-build /build/target/*.jar /opt/starlift/app.jar
 COPY --from=frontend-build /build/dist /srv/starlift
+COPY --from=frontend-build /build/base-path /etc/starlift/base-path
 COPY deploy/standalone/nginx.conf.template /etc/starlift/nginx.conf.template
 COPY --chmod=755 deploy/standalone/start.sh /usr/local/bin/start-starlift
 COPY --chmod=755 deploy/standalone/ready.sh /usr/local/bin/starlift-ready
